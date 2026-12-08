@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ru" data-l="0"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>English Arena</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
+<style>
+:root{--bg:#11132b;--ink:#f3f4ff;--mut:#b3b8d6;--hud:#a9c1ff;--pink:#ffb6d3;--line:rgba(255,255,255,.09);--flat:rgba(255,255,255,.07);--ok:#78e6c6;--no:#ff9db9;--e:cubic-bezier(.16,1,.3,1);--iris:cubic-bezier(.65,0,.15,1);--f:"Manrope",-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{background:var(--bg);overflow-x:clip}
+body{margin:0;color:var(--ink);font:500 16px/1.6 var(--f);padding:10px max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px));-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:40}
+.bgfx{position:fixed;inset:0;z-index:-1;background:radial-gradient(60vmax 50vmax at 0 0,rgba(150,120,255,.42),transparent 62%),radial-gradient(60vmax 50vmax at 100% 18%,rgba(255,150,200,.2),transparent 62%),radial-gradient(70vmax 60vmax at 90% 100%,rgba(70,190,210,.28),transparent 62%),radial-gradient(50vmax 40vmax at 8% 100%,rgba(255,170,130,.14),transparent 62%),var(--bg)}
+.l0,.l1,.l2{font-style:inherit}
+html[data-l="0"] .l1,html[data-l="0"] .l2,html[data-l="1"] .l0,html[data-l="1"] .l2,html[data-l="2"] .l0,html[data-l="2"] .l1{display:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent;transition:transform .2s}
+button:active{transform:scale(.97)}:focus-visible{outline:3px solid rgba(169,193,255,.55);outline-offset:3px}
+.glass{background:linear-gradient(155deg,rgba(255,255,255,.14),rgba(255,255,255,.055));border:1px solid var(--line);border-radius:26px;-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 14px 44px rgba(6,6,28,.32)}
+.wrap{max-width:820px;margin:0 auto;position:relative}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;margin:6px 0 16px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font:700 14px/1 var(--f);background:rgba(255,255,255,.12)}
+.brand{font:800 15px/1 var(--f);padding-left:10px;letter-spacing:-.01em}
+.lang{display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(0,0,0,.18)}
+.lang button{padding:9px 13px;border-radius:999px;font:800 12px/1 var(--f);color:var(--mut)}
+.lang [aria-pressed=true]{background:rgba(255,255,255,.2);color:var(--ink)}
+#stage{position:relative}.view{min-width:0}
+.eyebrow{display:block;width:fit-content;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.1);font:700 12px/1 var(--f);letter-spacing:.06em;margin-bottom:14px}
+.title{margin:0 0 6px;font:800 clamp(3rem,16vw,6rem)/1.02 var(--f);letter-spacing:-.035em}.title b{color:var(--pink)}
+.go-in>*{animation:rise .8s var(--e) backwards;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+#grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:22px}
+.big{display:grid;gap:4px;align-content:end;min-height:150px;padding:22px;text-align:left;position:relative;border-radius:30px;transition:transform .5s var(--e),box-shadow .5s var(--e)}
+.big:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 20px 56px rgba(110,110,255,.28)}
+.big .n{font:800 13px/1 var(--f);color:var(--k)}.big .w{font:800 26px/1.15 var(--f);letter-spacing:-.025em}.big .c{font-size:14px;color:var(--mut)}
+.big .ar{position:absolute;right:18px;top:16px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--k) 22%,transparent);color:var(--k);font-weight:800}
+h2{margin:4px 0 14px;font:800 clamp(1.9rem,9vw,3rem)/1.1 var(--f);letter-spacing:-.03em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{padding:9px 14px;border-radius:999px;font:700 13px/1 var(--f);background:var(--flat);color:var(--mut)}
+.chip.on{background:rgba(169,193,255,.25);color:var(--ink)}
+#hud{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+#hud span{padding:8px 14px;border-radius:999px;background:var(--flat);font:700 14px/1 var(--f)}
+.card{padding:22px}
+.tg{width:fit-content;font:700 12px/1 var(--f);padding:8px 13px;border-radius:999px;color:var(--k);background:color-mix(in srgb,var(--k) 16%,transparent);margin-bottom:12px}
+.q{font:800 clamp(1.25rem,5.5vw,1.6rem)/1.3 var(--f);letter-spacing:-.02em;margin-bottom:16px}
+.bar{height:8px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}.bar i{display:block;height:100%;width:100%;border-radius:9px;background:linear-gradient(90deg,var(--hud),var(--pink));transition:width 1s linear}
+#ts{font:700 13px/1 var(--f);color:var(--mut);margin:8px 0 14px;text-align:right}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin-bottom:8px;padding:14px 16px;border-radius:18px;background:var(--flat);transition:background .3s,transform .2s}
+.opt:hover{background:rgba(255,255,255,.12)}.opt b{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;font:800 13px/1 var(--f);background:rgba(169,193,255,.2);color:var(--hud)}
+.opt.ok{background:rgba(120,230,198,.22);box-shadow:0 0 0 1.5px var(--ok)}.opt.no{background:rgba(255,157,185,.2);box-shadow:0 0 0 1.5px var(--no)}
+#ex{margin:10px 0;color:var(--mut);font-size:15px}#ac{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{padding:12px 18px;border-radius:999px;font:800 14px/1 var(--f);background:rgba(255,255,255,.13)}
+.go{background:linear-gradient(135deg,#8aa8ff,#c7aaff);color:#14163a}
+.tp{background:rgba(120,230,198,.2);color:var(--ok)}.tp:disabled{opacity:.4}
+.rl{display:grid;gap:10px}
+details{border-radius:22px;background:var(--flat)}
+summary{cursor:pointer;list-style:none;padding:16px 18px;font:800 17px/1.3 var(--f);color:var(--k);display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font-weight:700}details[open] summary::after{content:"–"}
+.b{padding:0 18px 16px;display:grid;gap:10px}.b code{display:block;padding:11px 14px;border-radius:14px;background:color-mix(in srgb,var(--k) 14%,transparent);font:700 14.5px/1.5 var(--f);overflow-wrap:anywhere}
+.b p{margin:0}.s{color:var(--mut);font-size:14px}.e{font-style:italic}
+.pn{padding:20px;display:grid;gap:12px;margin-bottom:14px;--k:var(--hud)}.pn h3{margin:0;font:800 22px/1.2 var(--f);color:var(--k)}.pn p{margin:0}
+.warn{padding:12px 14px;border-radius:14px;background:rgba(255,157,185,.14);font-size:14.5px}
+.row{display:grid;gap:2px;padding:12px 14px;border-radius:16px;background:var(--flat)}.row b{color:var(--k);font-weight:800;font-size:14.5px}.row i{color:var(--mut);font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}.tags span{padding:7px 12px;border-radius:999px;font:700 13px/1 var(--f);background:color-mix(in srgb,var(--k) 16%,transparent)}
+.fr{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center}.fr i{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font:800 15px/1 var(--f);font-style:normal;background:color-mix(in srgb,var(--k) 18%,transparent);color:var(--k)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="bgfx"></div>
+<div class="wrap">
+<div class="top glass"><div style="display:flex;align-items:center;gap:6px"><button id="back" class="pill" hidden>←&nbsp;<span id="bk"></span></button><span class="brand" id="br">English Arena</span></div>
+<div class="lang" id="lang"><button>RU</button><button>UZ</button><button>EN</button></div></div>
+<main id="stage">
+<section class="view go-in" id="vHome"><span class="eyebrow" style="--i:0" id="sub"></span><h1 class="title" style="--i:1">English <b>Arena</b></h1><div id="grid" style="--i:2"></div></section>
+<section class="view" id="vGame" hidden><h2 id="gt"></h2><div class="chips" id="ctl"></div><div id="hud"></div><div class="card glass" id="card"></div></section>
+<section class="view" id="vRules" hidden><h2 id="rt"></h2><div class="rl" id="rl"></div></section>
+<section class="view" id="vPas" hidden><h2 id="pt"></h2><div id="pb"></div></section>
+</main></div>
+<script>
+const $=s=>document.querySelector(s);
+const S=a=>a.map((s,i)=>`<i class="l${i}">${s}</i>`).join("");
+const L={
+back:["Назад","Orqaga","Back"],sub:["Подготовка к игре · 16 декабря","O‘yinga tayyorgarlik · 16-dekabr","Game prep · 16 December"],
+team:["Командная игра","Jamoaviy o‘yin","Team game"],tc:["Таймер, обсуждение, счёт команд","Taymer, muhokama, jamoa hisobi","Timer, discussion, team score"],
+solo:["Соло-тренировка","Yakka mashq","Solo practice"],sc:["Тапай ответ, копи XP","Javobni tanlang, XP to‘plang","Tap answers, earn XP"],
+rules:["12 времён","12 zamon","12 tenses"],rc:["Формулы, сигнальные слова, примеры","Formulalar, signal so‘zlar, misollar","Formulas, signal words, examples"],
+pas:["Passive и Impersonal","Passive va Impersonal","Passive & Impersonal"],pc:["Страдательный залог и безличные конструкции","Majhul nisbat va shaxssiz qurilmalar","Passive voice and impersonal structures"],
+all:["Всё","Hammasi","All"],tn:["Времена","Zamonlar","Tenses"],show:["Показать ответ","Javobni ko‘rsat","Show answer"],next:["Дальше","Keyingi","Next"],
+disc:["сек на обсуждение","soniya muhokama uchun","sec to discuss"],up:["Время! Пишем ответ","Vaqt tugadi! Javob yozing","Time’s up! Write the answer"],
+fin:["Финиш","Yakun","Finish"],score:["Счёт","Hisob","Score"],res:["Результат","Natija","Result"],again:["Ещё раз","Yana","Again"],
+tm:["К","J","T"],hard:["🔥 Сложные","🔥 Qiyin","🔥 Hard"],trap:["Ловушки","Tuzoqlar","Traps"],streak:["серия","seriya","streak"],sig:["Сигналы","Signal so‘zlar","Signals"],ex:["Пример","Misol","Example"],
+pv:["Passive Voice","Passive Voice","Passive Voice"],im:["Impersonal Passive","Impersonal Passive","Impersonal Passive"],
+pa1:["Важно действие или результат, а не кто его сделал. Дополнение из active становится подлежащим.","Harakat yoki natija muhim, kim qilgani emas. Active’dagi to‘ldiruvchi ega bo‘ladi.","The action or result matters, not who did it. The object of the active sentence becomes the subject."],
+pa2:["Непереходные глаголы (happen, arrive, die, sleep) в Passive не используются.","O‘timsiz fe’llar (happen, arrive, die, sleep) Passive’da ishlatilmaydi.","Intransitive verbs (happen, arrive, die, sleep) have no passive."],
+pa3:["by + исполнитель нужен, только если это важно.","by + bajaruvchi faqat muhim bo‘lsa kerak.","Use by + agent only when it matters."],
+im1:["Когда говорят «считается, что…», «говорят, что…». Глаголы:","“Deyiladi”, “hisoblanadi” ma’nosida. Fe’llar:","For “it is said / believed that…”. Verbs:"],
+i1:["одновременно","bir vaqtda","same time"],i2:["процесс сейчас","hozirgi jarayon","in progress"],i3:["раньше","oldin","earlier"]};
+const U=[["Привычки, факты, расписания.","Odatlar, faktlar, jadvallar.","Habits, facts, schedules."],
+["Происходит сейчас, временное, планы. Глаголы состояния (know, like, want) не используются.","Hozir bo‘layotgan, vaqtinchalik, rejalar. Holat fe’llari (know, like, want) ishlatilmaydi.","Happening now, temporary, plans. Not with state verbs (know, like, want)."],
+["Результат сейчас, опыт, незаконченное время (today, this week).","Hozirgi natija, tajriba, tugamagan vaqt (today, this week).","Result now, experience, unfinished time (today, this week)."],
+["Началось в прошлом и идёт до сих пор; важна длительность.","O‘tmishda boshlanib hozir ham davom etmoqda; davomiylik muhim.","Started in the past and still going; duration matters."],
+["Законченное действие в прошлом.","O‘tmishda tugagan harakat.","Finished action in the past."],
+["Процесс в момент в прошлом; фон для Past Simple (when/while).","O‘tmishdagi paytda davom etgan jarayon; Past Simple uchun fon (when/while).","Process at a past moment; background for Past Simple (when/while)."],
+["Действие до другого прошлого действия или момента.","Boshqa o‘tmish harakat yoki paytdan oldingi harakat.","Action before another past action or moment."],
+["Длилось до момента в прошлом.","O‘tmishdagi paytgacha davom etgan.","Lasted up to a moment in the past."],
+["Решение на месте, обещание, предсказание.","Joyida qaror, va’da, bashorat.","Instant decision, promise, prediction."],
+["Процесс в момент в будущем; вежливый вопрос.","Kelajakdagi paytda davom etadigan jarayon; xushmuomala savol.","Process at a future moment; polite question."],
+["Завершится к моменту в будущем.","Kelajakdagi paytgacha tugaydi.","Will be finished by a future moment."],
+["Длительность к моменту в будущем.","Kelajakdagi paytgacha davomiylik.","Duration up to a future moment."],
+["used to V — прошлая привычка; be used to Ving — привык.","used to V — o‘tmishdagi odat; be used to Ving — o‘rganib qolgan.","used to V — past habit; be used to Ving — accustomed."]];
+const R=[
+["Present Simple","#a9c1ff","S + V1 (he/she/it + s/es)","S + don’t/doesn’t + V1","Do/Does + S + V1?","always, usually, often, sometimes, never, every day, on Mondays, how often",["She works every day.","The sun rises in the east.","The train leaves at 6 tomorrow."],["❌ She don’t like tea → ✅ She doesn’t like tea","❌ Does she works? → ✅ Does she work?"],"Also: timetables, jokes and stories, future after when/if/as soon as/before/until. Spelling: go→goes, study→studies, watch→watches."],
+["Present Continuous","#94bbff","S + am/is/are + Ving","S + am/is/are + not + Ving","Am/Is/Are + S + Ving?","now, at the moment, look!, listen!, currently, these days, today",["I am reading now.","She is staying with us this week.","We are meeting Tom at 5 tomorrow."],["❌ I am knowing him → ✅ I know him","He is always losing his keys = annoying habit (always + Continuous)"],"State verbs (know, like, love, hate, want, need, believe, understand, belong, own, seem) have no Continuous. Spelling: run→running, make→making, lie→lying."],
+["Present Perfect","#78e6c6","S + have/has + V3","S + haven’t/hasn’t + V3","Have/Has + S + V3?","ever, never, just, already, yet, so far, lately, recently, for, since, today, this week",["I have just eaten.","Have you ever been to Rome?","She has lost her keys (she can’t get in)."],["❌ I have seen him yesterday → ✅ I saw him yesterday","❌ I have been there in 2019 → ✅ I was there in 2019"],"has gone ≠ has been: He has gone to Paris (still there) / He has been to Paris (came back). This is the first time + Present Perfect. for + period, since + starting point."],
+["Present Perfect Continuous","#8ff0d4","S + have/has + been + Ving","S + haven’t/hasn’t + been + Ving","Have/Has + S + been + Ving?","for, since, how long, all day, lately, recently",["I have been waiting for an hour.","It has been raining since morning.","Her eyes are red: she has been crying."],["❌ I have been knowing him → ✅ I have known him","Result/number → Perfect: I have read 3 books. Duration → Continuous: I have been reading all day."],"Shows a visible result of a recent action (wet hands, red eyes, tiredness)."],
+["Past Simple","#ffbb8e","S + V2","S + didn’t + V1","Did + S + V1?","yesterday, ago, last week, in 1999, when, then",["We went to Paris last year.","I didn’t see him yesterday.","When did she call?"],["❌ Did you went? → ✅ Did you go?","❌ I didn’t saw → ✅ I didn’t see"],"Regular: +ed (stop→stopped, study→studied). Irregular: go–went–gone, see–saw–seen. A chain of past actions: He came, saw and won."],
+["Past Continuous","#ffa97a","S + was/were + Ving","S + wasn’t/weren’t + Ving","Was/Were + S + Ving?","at 8 last night, while, when, all day yesterday",["At 8 last night I was cooking.","I was watching TV when he came.","While she was reading, he was sleeping."],["❌ I was knowing → ✅ I knew","when + short action (Past Simple); while + long action (Past Continuous)"],"Parallel actions with while. Background of a story; a long action interrupted by a short one."],
+["Past Perfect","#ffa3c6","S + had + V3","S + hadn’t + V3","Had + S + V3?","by 5 o’clock, before, after, when, by the time, no sooner … than, hardly … when",["When I came, he had left.","She said she had seen the film.","After he had eaten, he went out."],["If actions go in order and it is clear, Past Simple is enough: He ate and went out.","❌ Hardly had I sat down than → ✅ Hardly had I sat down when"],"The earlier of two past actions. Reported speech, 3rd conditional. Inversion: Hardly had I sat down when…, No sooner had I sat down than…"],
+["Past Perfect Continuous","#ff8fb6","S + had + been + Ving","S + hadn’t + been + Ving","Had + S + been + Ving?","for, since, all day, before, how long",["He was tired because he had been working all day.","They had been waiting for an hour when the bus came.","The ground was wet: it had been raining."],["❌ He had been knowing → ✅ He had known","Past Perfect = result; Past Perfect Continuous = duration or cause"],"Duration up to a past moment, or the cause of a past situation."],
+["Future Simple","#c7aaff","S + will + V1","S + won’t + V1","Will + S + V1?","tomorrow, soon, next week, I think, probably, hope, I’m sure",["I’ll help you.","I think it will rain.","I will call you tomorrow."],["❌ If it will rain → ✅ If it rains","❌ I will go to the cinema tonight (plan) → ✅ I’m going to go / I’m going"],"will = instant decision, promise, offer, prediction. Plan or evidence (Look at the clouds!) → be going to."],
+["Future Continuous","#d3b8ff","S + will + be + Ving","S + won’t + be + Ving","Will + S + be + Ving?","at 5 tomorrow, this time tomorrow, next week at this time",["This time tomorrow I will be flying.","Will you be using the car tonight?","At 5 I will be working."],["❌ I will be knowing → ✅ I will know","❌ When I will be there → ✅ When I am there"],"Polite question about plans (Will you be using…?). Also: something that will happen anyway."],
+["Future Perfect","#dfc6ff","S + will + have + V3","S + won’t + have + V3","Will + S + have + V3?","by, by then, by the time, by the end of, by Friday",["I will have finished by 6.","By next year she will have graduated.","Will you have done it by Friday?"],["❌ I will finish by tomorrow (deadline) → ✅ I will have finished by tomorrow","by = not later than; until = up to"],"Action completed before a future moment."],
+["Future Perfect Continuous","#ebd4ff","S + will + have + been + Ving","S + won’t + have + been + Ving","Will + S + have + been + Ving?","by next June … for 5 years, by then, by the time",["By June I will have been working here for 5 years.","By 6 she will have been studying for 3 hours.","How long will you have been living here by then?"],["❌ will have been knowing → ✅ will have known","for + duration + by + future moment → Continuous"],"Rare, but loved by tests: duration up to a future moment."],
+["Used to / be used to","#ffd98a","used to + V1 · be/get used to + Ving","didn’t use to + V1 · am/is/are not used to + Ving","Did + S + use to + V1? · Are you used to + Ving?","when I was a child, in the past, now (contrast)",["I used to play chess.","She is used to living alone.","I got used to driving on the left."],["❌ I didn’t used to → ✅ I didn’t use to","❌ I am used to drive → ✅ I am used to driving"],"used to = a past state or habit that is finished now. would = repeated past actions only, not states (I would live ✗)."]];
+const PT=[["Present Simple","is/are + V3","The house is cleaned."],["Past Simple","was/were + V3","The house was cleaned."],["Future Simple","will be + V3","The house will be cleaned."],["Present Continuous","am/is/are being + V3","The house is being cleaned."],["Past Continuous","was/were being + V3","The house was being cleaned."],["Present Perfect","has/have been + V3","The house has been cleaned."],["Past Perfect","had been + V3","The house had been cleaned."],["Future Perfect","will have been + V3","The house will have been cleaned."],["Modal","can/must/should be + V3","It must be done."]];
+const Q=[
+["P","The window ___ yesterday.",["broke","was broken","is broken","has broken"],1,"Past Simple Passive: was/were + V3."],
+["P","English ___ all over the world.",["speaks","is spoken","is speaking","spoke"],1,"Present Simple Passive: am/is/are + V3."],
+["P","The report ___ by Friday.",["will finish","will be finished","is finishing","finished"],1,"Future Passive: will be + V3."],
+["P","The bridge ___ now.",["is building","is being built","is built","builds"],1,"Present Continuous Passive: am/is/are being + V3."],
+["P","When I arrived, the cake ___ already ___.",["had … eaten","has been … eaten","had been … eaten","was … eating"],2,"Past Perfect Passive: had been + V3."],
+["P","They built this house in 1990. → This house ___ in 1990.",["was built","is built","has been built","built"],0,"Дополнение становится подлежащим, глагол: was + V3."],
+["P","Which sentence is correct?",["The accident was happened.","The accident happened.","The accident has been happened.","The accident is happened."],1,"Непереходные глаголы (happen, arrive, die) не имеют Passive."],
+["P","The letter ___ yet.",["wasn’t sent","hasn’t been sent","hasn’t sent","isn’t sending"],1,"Present Perfect Passive: has/have been + V3. Сигнал: yet."],
+["P","I ___ a book for my birthday.",["was given","was gave","am giving","has gave"],0,"give → was given (V3 = given)."],
+["P","The homework ___ by tomorrow.",["must done","must be done","must do","must been done"],1,"Модальный Passive: modal + be + V3."],
+["I","People say he is rich. → He ___ rich.",["says to be","is said to be","is said being","was say to be"],1,"is said + to V — одновременное действие."],
+["I","It ___ that the president will resign.",["is reported","reports","reported being","is reporting"],0,"It is reported that + clause."],
+["I","She is believed ___ the country in 2010.",["to leave","to have left","leaving","to be left"],1,"to have + V3 — действие было раньше."],
+["I","They are known ___ in Paris now.",["to live","to be living","to have lived","living"],1,"to be + Ving — процесс сейчас."],
+["I","They think the thief escaped. → The thief is thought ___.",["to escape","to have escaped","escaping","that escaped"],1,"Escaped было раньше → to have escaped."],
+["I","It is expected that the train ___ late.",["to be","will be","being","be being"],1,"После that идёт обычное предложение: will be."],
+["I","Which verb is NOT used in Impersonal Passive?",["believe","report","consider","jump"],3,"Используют say, think, believe, know, report, expect, consider, claim…"],
+["I","He is said ___ ten languages.",["to speak","speaks","to have spoke","speaking"],0,"is said + to V1."],
+["T","She ___ coffee every morning.",["drink","drinks","is drinking","drank"],1,"Present Simple, 3-е лицо: V+s."],
+["T","Look! It ___.",["rains","is raining","has rained","rained"],1,"Look! → Present Continuous."],
+["T","I ___ you.",["am understanding","understand","understanding","was understanding"],1,"Stative verbs (understand, know, like) — без Continuous."],
+["T","I ___ him since 2015.",["know","am knowing","have known","knew"],2,"since → Present Perfect."],
+["T","She ___ home.",["has just come","just came","is just coming","have just came"],0,"just → Present Perfect: has + V3."],
+["T","How long ___?",["have you been learning English","are you learning English","did you learn English","had you learned English"],0,"How long + длительность до сейчас → Present Perfect Continuous."],
+["T","We ___ to Paris last year.",["have gone","went","go","were going"],1,"last year → Past Simple."],
+["T","I ___ TV when the phone rang.",["watched","was watching","have watched","am watching"],1,"Длительный фон + Past Simple → Past Continuous."],
+["T","When I came, the film ___.",["already started","had already started","has already started","was already starting"],1,"Раньше другого прошлого действия → Past Perfect."],
+["T","He was tired because he ___ all day.",["worked","had been working","has been working","was worked"],1,"Past Perfect Continuous: had been + Ving."],
+["T","It’s cold. I ___ the window.",["close","will close","have closed","closed"],1,"Решение на месте → will."],
+["T","This time tomorrow I ___ on the beach.",["will lie","will be lying","will have lain","lie"],1,"Процесс в момент в будущем → Future Continuous."],
+["T","By next June she ___ here for 5 years.",["will work","will have worked","has worked","will be work"],1,"by + момент в будущем → Future Perfect."],
+["T","By 2030 he ___ for this company for 20 years.",["will have been working","will work","has been working","will be worked"],0,"Длительность к будущему моменту → Future Perfect Continuous."],
+["T","I’ll call you as soon as I ___ home.",["will get","get","will have got","am getting"],1,"После as soon as/when/if — Present Simple."],
+["T","I ___ play chess when I was a kid.",["use to","used to","was used to","am used to"],1,"used to + V1 — прошлая привычка."],
+["T","She is used to ___ alone.",["live","living","lived","to live"],1,"be used to + Ving — привыкла."],
+["T","Which signal word goes with Present Perfect?",["yesterday","ago","so far","last week"],2,"so far, ever, never, just, already, yet, lately."],
+["T","Which signal word goes with Past Simple?",["since","ago","yet","just"],1,"ago, yesterday, last…, in 1999."],
+["T","Find the mistake: He have been working here for two years.",["He → She","have → has","been → be","for → since"],1,"He/She/It → has been working."],
+["T","No sooner ___ he sat down than the phone rang.",["had","did","has","was"],0,"No sooner + had + S + V3."],
+["T","Past Perfect formula:",["had + V3","was + V3","have + V3","had + Ving"],0,"had + V3."],
+["T","Present Perfect Continuous formula:",["have/has + V3","have/has been + Ving","had been + Ving","am/is + Ving"],1,"have/has been + Ving."],
+["T","Have you ever ___ sushi?",["ate","eaten","eat","eating"],1,"Have + ever + V3."],
+["T","The train ___ at 6 tomorrow morning. (timetable)",["leaves","left","has left","had left"],0,"Timetables use Present Simple even for the future.",1],
+["T","When he ___ tomorrow, I will tell him.",["arrives","will arrive","would arrive","arrived"],0,"After when/if/as soon as — Present Simple, never will.",1],
+["T","I ___ here since Monday.",["am","was","have been","had been"],2,"since + starting point → Present Perfect (have been).",1],
+["T","She ___ in London for 5 years when she met him.",["lives","has lived","had lived","will have lived"],2,"Earlier than the past moment ‘met’ → Past Perfect.",1],
+["T","This is the first time I ___ sushi.",["eat","ate","have eaten","am eating"],2,"This is the first time + Present Perfect.",1],
+["T","It was the first time he ___ a plane.",["flew","has flown","had flown","was flying"],2,"It was the first time + Past Perfect.",1],
+["T","While I ___ dinner, the lights went out.",["cooked","was cooking","had cooked","cook"],1,"while + long action → Past Continuous.",1],
+["T","Oh no! I ___ my keys! I can’t get in.",["lost","have lost","had lost","lose"],1,"Result visible now → Present Perfect.",1],
+["T","I ___ my keys yesterday.",["have lost","lost","had lost","was losing"],1,"yesterday = finished time → Past Simple.",1],
+["T","Which sentence is correct?",["I have seen him yesterday.","I saw him yesterday.","I have saw him yesterday.","I had seen him yesterday."],1,"Present Perfect never goes with yesterday/ago/in 2019.",1],
+["T","Hardly had we sat down ___ the phone rang.",["than","when","then","that"],1,"Hardly … when; No sooner … than.",1],
+["T","We ___ married in June. (fixed arrangement)",["get","are getting","got","have got"],1,"Fixed arrangements → Present Continuous.",1],
+["T","Look at those clouds! It ___ rain.",["will","is going to","would","rains"],1,"Evidence now → be going to.",1],
+["T","My hands are dirty. I ___ the car.",["washed","have been washing","had washed","wash"],1,"Visible result of an action that was just going on → Present Perfect Continuous.",1],
+["T","Which verb is NOT normally used in a continuous tense?",["play","run","belong","study"],2,"State verbs: belong, know, like, own, seem…",1],
+["T","He ___ since morning.",["sleeps","slept","has been sleeping","is sleeping"],2,"since + continuing action → Present Perfect Continuous.",1],
+["T","She didn’t ___ to like coffee.",["use","used","using","uses"],0,"didn’t use to (the did already carries the past).",1],
+["T","Which sentence is NOT correct?",["I have been to Paris.","I have been in Paris last year.","I have never been to Paris.","I have been there twice."],1,"last year = finished time → I was in Paris last year.",1],
+["T","By the time you read this, I ___ gone.",["will have","would have","am","will be"],0,"by the time + future → Future Perfect.",1],
+["T","He has gone to Paris. Where is he now?",["In Paris","Back home","In Rome","At school"],0,"has gone = still there; has been = came back.",1],
+["P","Which sentence is correct?",["The book is writing by him.","The book is being written by him.","The book is being wrote by him.","The book was being write by him."],1,"Present Continuous Passive: is being + V3.",1],
+["P","Someone has stolen my bag. → My bag ___.",["was stolen","has been stolen","is stolen","had been stolen"],1,"Present Perfect Passive: has been + V3.",1],
+["P","Which verb has NO passive?",["see","give","seem","build"],2,"seem, have (possession), arrive, happen — no passive.",1],
+["P","He was given a prize. Another correct passive:",["A prize was given to him.","A prize gave him.","He was given by a prize.","A prize is gave him."],0,"Two objects → two passive sentences.",1],
+["P","I don’t like ___ at.",["to laugh","being laughed","laughing","laugh"],1,"Passive gerund: being + V3.",1],
+["P","The documents need ___.",["to be signed","to be sign","to signed","being signed"],0,"Passive infinitive: to be + V3.",1],
+["P","I ___ the news by my sister.",["told","was told","was telling","have told"],1,"Passive: was told.",1],
+["P","They are repairing the road. → The road ___.",["is repaired","is being repaired","was being repaired","has been repaired"],1,"Tense stays: are repairing → is being repaired.",1],
+["P","Someone had opened the door. → The door ___.",["was opened","had been opened","has been opened","had opened"],1,"Tense stays: Past Perfect → had been + V3.",1],
+["P","Which sentence can NOT become passive?",["She wrote a letter.","He arrived late.","They sold the car.","We cleaned the room."],1,"arrive is intransitive — no object, no passive.",1],
+["I","It is said that he left early. → He is said ___ early.",["to leave","to have left","leaving","left"],1,"Earlier action → to have + V3.",1],
+["I","She is thought ___ a novel at the moment.",["to write","to be writing","to have written","writing"],1,"Now, in progress → to be + Ving.",1],
+["I","The ship is reported ___ yesterday.",["to sink","to have sunk","to be sinking","sinking"],1,"yesterday = earlier → to have + V3.",1],
+["I","Which sentence is correct?",["He is believed that he is rich.","It is believed that he is rich.","He is believed to that he is rich.","It is believed he to be rich."],1,"It is believed that + clause.",1],
+["I","They are expected ___ tomorrow.",["arrive","to arrive","arriving","to arrived"],1,"is expected + to V1.",1],
+["I","Everybody knows she is honest. → She ___.",["is known to be honest","knows to be honest","is known being honest","is known honest to be"],0,"S + is known + to V.",1],
+["I","The company is said ___ money for years.",["to lose","to have been losing","to be losing","losing"],1,"Duration up to now → to have been + Ving.",1],
+["I","It was believed that the earth was flat. → The earth ___ flat.",["was believed to be","was believed to have been","is believed to be","believed to be"],0,"Same time as ‘was believed’ → to be.",1]
+];
+
+const K={T:"TENSES",P:"PASSIVE",I:"IMPERSONAL"},C={T:"#a9c1ff",P:"#78e6c6",I:"#c7aaff"},TP={all:L.all,H:L.hard,T:L.tn,P:L.pv,I:L.im};
+let li=0,mode="solo",topic="all",deck=[],p=0,xp=0,st=0,done=false,tm=[0,0,0],tt,left=30,cur="Home",busy=0,pt=null;
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+try{const v=localStorage.getItem("ea-l");li=v!==null?+v:(()=>{const n=(navigator.language||"").slice(0,2);return n=="uz"?1:n=="ru"?0:2})()}catch(e){}
+function setL(i){li=i;document.documentElement.dataset.l=i;document.documentElement.lang=["ru","uz","en"][i];try{localStorage.setItem("ea-l",i)}catch(e){}document.querySelectorAll("#lang button").forEach((b,j)=>b.setAttribute("aria-pressed",j==i))}
+document.querySelectorAll("#lang button").forEach((b,i)=>b.onclick=()=>setL(i));
+$("#bk").innerHTML=S(L.back);$("#sub").innerHTML=S(L.sub);$("#rt").innerHTML=S(L.rules);$("#pt").innerHTML=S(L.pas);
+const H=[["team","tc","#94bbff",()=>openGame("team")],["solo","sc","#78e6c6",()=>openGame("solo")],["rules","rc","#ffbb8e",()=>go("Rules")],["pas","pc","#c7aaff",()=>go("Pas")]];
+$("#grid").innerHTML=H.map((h,i)=>`<button class="big glass" style="--k:${h[2]}" data-h="${i}"><span class="n">0${i+1}</span><span class="w">${S(L[h[0]])}</span><span class="c">${S(L[h[1]])}</span><span class="ar">→</span></button>`).join("");
+$("#grid").onclick=e=>{const b=e.target.closest("[data-h]");if(b)H[b.dataset.h][3]()};
+$("#back").onclick=()=>go("Home");
+$("#rl").innerHTML=R.map((r,i)=>`<details style="--k:${r[1]}"><summary>${r[0]}</summary><div class="b">${[["＋",r[2]],["－",r[3]],["?",r[4]]].map(x=>`<div class="fr"><i>${x[0]}</i><code>${x[1]}</code></div>`).join("")}<p>${S(U[i])}</p>${r[5]?`<p class="s">🔑 ${S(L.sig)}: ${r[5]}</p>`:""}<p class="e">${S(L.ex)}:<br>${r[6].join("<br>")}</p><div class="warn"><b>⚠️ ${S(L.trap)}</b>${r[7].map(x=>`<br>${x}`).join("")}</div><p class="s">💡 ${r[8]}</p></div></details>`).join("");
+const rows=a=>a.map(x=>`<div class="row"><b>${x[0]}</b><span>${x[1]}</span><i>${x[2]}</i></div>`).join("");
+$("#pb").innerHTML=`<div class="pn glass" style="--k:#78e6c6"><h3>${S(L.pv)}</h3><code class="b" style="padding:11px 14px;border-radius:14px;background:rgba(120,230,198,.14);font:700 15px var(--f)">be + V3 (+ by …)</code><p>${S(L.pa1)}</p><p class="e">They built it. → It was built.<br>I was given a book.</p>${rows(PT)}<div class="warn">⚠️ ${S(L.pa2)}</div><p class="s">${S(L.pa3)}</p></div>
+<div class="pn glass" style="--k:#c7aaff"><h3>${S(L.im)}</h3><p>${S(L.im1)}</p><div class="tags">${"say think believe know report expect consider claim suppose understand".split(" ").map(v=>`<span>${v}</span>`).join("")}</div><code class="b" style="padding:11px 14px;border-radius:14px;background:rgba(199,170,255,.14);font:700 14.5px/1.5 var(--f)">It is said that + S + V<br>S + is said + to V / to be Ving / to have V3</code>${[["to V",S(L.i1),"People say he is rich. → He is said to be rich."],["to be Ving",S(L.i2),"They are known to be living there."],["to have V3",S(L.i3),"They believe she left. → She is believed to have left."]].map(x=>`<div class="row"><b>${x[0]} · ${x[1]}</b><i>${x[2]}</i></div>`).join("")}</div>`;
+const sh=a=>{for(let i=a.length;i>1;){let j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function ctl(){$("#ctl").innerHTML=Object.keys(TP).map(k=>`<button class="chip${k==topic?" on":""}" data-k="${k}">${S(TP[k])}</button>`).join("")}
+$("#ctl").onclick=e=>{const b=e.target.closest("[data-k]");if(b){topic=b.dataset.k;ctl();build()}};
+function hud(){$("#hud").innerHTML=mode=="solo"?`<span>⚡ ${xp} XP</span><span>🔥 ${S(L.streak)} ${st}</span>`:tm.map((s,i)=>`<span>${S(L.tm)}${i+1}: ${s}</span>`).join("")}
+function build(){deck=sh(Q.filter(q=>topic=="all"||(topic=="H"?q[5]:q[0]==topic)));p=0;hud();draw()}
+function openGame(m){mode=m;tm=[0,0,0];xp=0;st=0;topic="all";$("#gt").innerHTML=S(L[m]);go("Game",()=>{ctl();build()})}
+function draw(){clearInterval(tt);done=false;const q=deck[p],c=$("#card"),T=mode=="team";
+if(!q){c.innerHTML=`<div class="q">🏁 ${S(L.fin)}</div><p>${T?S(L.score)+": "+tm.join(" : "):S(L.res)+": "+xp+" XP"}</p><div id="ac"><button class="btn go" onclick="build()">${S(L.again)}</button></div>`;return}
+c.innerHTML=`<div class="tg" style="--k:${C[q[0]]}">${K[q[0]]}${q[5]?" 🔥":""} · ${p+1}/${deck.length}</div><div class="q">${q[1]}</div>${T?`<div class="bar"><i id="tb"></i></div><div id="ts">30 ${S(L.disc)}</div>`:""}<div>${q[2].map((o,i)=>`<button class="opt" data-i="${i}"><b>${"ABCD"[i]}</b><span>${o}</span></button>`).join("")}</div><div id="ex"></div><div id="ac">${T?`<button class="btn go" onclick="rev(-1)">${S(L.show)}</button>`:""}</div>`;
+if(T){left=30;tt=setInterval(()=>{left--;$("#tb").style.width=Math.max(left,0)/30*100+"%";$("#ts").innerHTML=left>0?left+" "+S(L.disc):S(L.up);if(left<=0)clearInterval(tt)},1000)}}
+function rev(s){if(done)return;done=true;clearInterval(tt);const q=deck[p];
+document.querySelectorAll(".opt").forEach((b,i)=>{if(i==q[3])b.classList.add("ok");else if(i==s)b.classList.add("no")});
+$("#ex").textContent="💡 "+q[4];
+const nx=`<button class="btn go" onclick="p++;draw()">${S(L.next)} →</button>`;
+if(mode=="solo"){if(s==q[3]){st++;xp+=10+st*2}else st=0;$("#ac").innerHTML=nx}
+else $("#ac").innerHTML=tm.map((_,i)=>`<button class="btn tp" onclick="tm[${i}]++;hud();this.disabled=true">+1 ${S(L.tm)}${i+1}</button>`).join("")+nx;
+hud()}
+$("#card").onclick=e=>{const b=e.target.closest(".opt");if(b&&mode=="solo")rev(+b.dataset.i)};
+const V={Home:$("#vHome"),Game:$("#vGame"),Rules:$("#vRules"),Pas:$("#vPas")};
+addEventListener("pointerdown",e=>{pt={x:e.clientX,y:e.clientY}},true);
+async function go(n,fn){
+if(busy||n===cur)return;busy=1;const o=V[cur],w=V[n];fn&&fn();
+const fin=()=>{o.hidden=true;o.style.cssText="";w.style.zIndex="";cur=n;$("#back").hidden=n=="Home";$("#br").hidden=n!="Home";busy=0;if(n=="Home")w.classList.add("go-in")};
+scrollTo(0,0);
+if(RM||!w.animate){w.hidden=false;fin();return}
+const st=$("#stage");o.style.cssText="position:absolute;left:0;right:0;top:0;z-index:1";w.style.zIndex=2;w.hidden=false;
+const r=st.getBoundingClientRect(),x=(pt?pt.x:innerWidth/2)-r.left,y=(pt?pt.y:innerHeight/2)-r.top,R=Math.hypot(Math.max(x,r.width-x),Math.max(y,Math.max(r.height,innerHeight)-y))+60;
+await Promise.all([w.animate([{clipPath:`circle(0px at ${x}px ${y}px)`},{clipPath:`circle(${R}px at ${x}px ${y}px)`}],{duration:800,easing:"cubic-bezier(.65,0,.15,1)"}).finished,o.animate([{opacity:1,transform:"scale(1)"},{opacity:.2,transform:"scale(.94)"}],{duration:800,easing:"cubic-bezier(.65,0,.15,1)",fill:"forwards"}).finished]).catch(()=>{});
+o.getAnimations().forEach(a=>a.cancel());fin()}
+$("#br").hidden=false;setL(li);
+</script></body></html>
